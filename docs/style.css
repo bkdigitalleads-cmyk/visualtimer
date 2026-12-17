@@ -30,5 +30,5 @@ a { color:var(--ink); text-decoration-thickness:1.5px; text-underline-offset:3px
 .price .best { border:2px solid var(--teal); }
 .note { background:var(--card); border:1px solid var(--rule); border-radius:20px; padding:14px 18px; color:var(--sub); margin-top:26px; }
 footer { margin-top:56px; padding-top:18px; border-top:1px solid var(--rule); color:var(--faint); font-size:14px; }
-footer a { margin-right:14px; color:var(--sub); }
+footer a { margin-right:14px; color:var(--sub); display:inline-block; white-space:nowrap; }
 @media (max-width: 420px) { h1 { font-size:34px; } }
