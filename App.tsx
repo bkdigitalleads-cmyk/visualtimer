@@ -15,6 +15,7 @@ import RunScreen from './src/screens/Run';
 import PaywallModal from './src/screens/Paywall';
 import Welcome from './src/screens/Welcome';
 import TabBar, { Tab } from './src/ui/TabBar';
+import { Column } from './src/ui/Kit';
 import { registerPaywallHost } from './src/ui/Layer';
 import { ROOT_LAYER } from './src/rules';
 
@@ -79,7 +80,7 @@ function Shell() {
     <View style={{ flex: 1, backgroundColor: theme.bg }}>
       <StatusBar style={theme.isDark ? 'light' : 'dark'} />
       <View style={{ flex: 1, paddingTop: insets.top, paddingLeft: insets.left, paddingRight: insets.right }} accessibilityElementsHidden={runner.visible} importantForAccessibility={runner.visible ? 'no-hide-descendants' : 'auto'}>
-        {body}
+        <Column fill>{body}</Column>
       </View>
       {!runner.visible ? <TabBar theme={theme} tab={tab} onTab={setTab} /> : null}
       <Settings visible={settingsOpen} onClose={() => setSettingsOpen(false)} onReplayOnboarding={() => replay.current()} />

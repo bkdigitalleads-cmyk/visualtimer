@@ -71,6 +71,12 @@ Free: the color disc, the sand jar and the caterpillar, every preset and the dia
 Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacy: https://bkdigitalleads-cmyk.github.io/visualtimer/privacy.html
 
+## What's New (1.0.2), draft for Brian
+
+Visual Timer now works on iPad, upright or on its side.
+
+The same text for English (U.S.) and Spanish (Mexico). 1.0.2 is the first version for iPad (app.json `supportsTablet`). To do in App Store Connect before it is submitted: a set of 13 inch iPad screenshots (2064 x 2752, or 2752 x 2064 on its side) for each listing that has iPhone screenshots. Apple does not let a later version drop iPad. After it is live, the website's "Which devices" answer (docs/index.html says iPhone only) needs the iPad added.
+
 ## What's New (1.0.1)
 
 Small fixes and improvements.

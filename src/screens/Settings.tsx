@@ -11,7 +11,7 @@ import { canUseChildLock } from '../gates';
 import { SOUNDS } from '../model';
 import { PRIVACY_URL, SUPPORT_EMAIL, SUPPORT_MAIL_URL, SUPPORT_URL } from '../links';
 import { Glyph } from '../ui/Glyph';
-import { Card, Label, MainButton, ProTag, Row, Sheet, ToggleRow } from '../ui/Kit';
+import { Card, DEVICE, IS_PAD, Label, MainButton, ProTag, Row, Sheet, ToggleRow } from '../ui/Kit';
 import LockSheet from '../ui/LockSheet';
 import { flagGet, flagSet } from '../store';
 import { autoLockSwitch, LOCK_EXPLAINED_FLAG } from '../rules';
@@ -81,14 +81,16 @@ export default function Settings({ visible, onClose, onReplayOnboarding }: { vis
       <Card theme={theme} style={{ marginTop: space.m }}>
         <ToggleRow
           theme={theme}
-          title="Play sound when the phone is on silent"
+          title={`Play sound when the ${DEVICE} is on silent`}
           value={settings.playOnSilent}
           onChange={(playOnSilent) => updateSettings({ playOnSilent })}
           last
         />
       </Card>
       <Text style={[type.small, { color: theme.inkSoft, marginTop: space.s, marginHorizontal: space.xs }]}>
-        Tap a sound to hear it. While Visual Timer is open, the end sound plays even with the ring switch on silent, unless you turn this off. With the phone locked or another app open, the end comes as a notification instead, which needs notifications allowed for Visual Timer and follows the ring switch.
+        {IS_PAD
+          ? 'Tap a sound to hear it. While Visual Timer is open, the end sound plays even with the iPad on silent, unless you turn this off. With the iPad locked or another app open, the end comes as a notification instead, which needs notifications allowed for Visual Timer and follows silent mode.'
+          : 'Tap a sound to hear it. While Visual Timer is open, the end sound plays even with the ring switch on silent, unless you turn this off. With the phone locked or another app open, the end comes as a notification instead, which needs notifications allowed for Visual Timer and follows the ring switch.'}
       </Text>
 
       <Label theme={theme}>While a timer runs</Label>
@@ -166,7 +168,7 @@ export default function Settings({ visible, onClose, onReplayOnboarding }: { vis
         Visual Timer {version}
       </Text>
       <Text style={[type.small, { color: theme.inkFaint, textAlign: 'center', marginTop: space.xs }]}>
-        No account, no ads, no tracking. Everything stays on this phone.
+        No account, no ads, no tracking. Everything stays on this {DEVICE}.
       </Text>
 
       {tools ? (
@@ -209,7 +211,9 @@ function HelpNote({ theme }: { theme: Theme }) {
         Grown-up hold: settings open when you hold the gear for 2 seconds. Child lock: tap the lock on a running timer; to undo it, hold any corner of the screen for 2 seconds.
       </Text>
       <Text style={[type.small, { color: theme.inkSoft }]}>
-        Classroom mode turns the phone on its side and shows the scene and the time as big as they go. Lean the phone on something at the front of the room.
+        {IS_PAD
+          ? 'Classroom mode shows the scene and the time as big as they go. Stand the iPad on its side at the front of the room.'
+          : 'Classroom mode turns the phone on its side and shows the scene and the time as big as they go. Lean the phone on something at the front of the room.'}
       </Text>
     </View>
   );

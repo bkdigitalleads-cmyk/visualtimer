@@ -7,7 +7,8 @@ import { askForAlerts } from '../alerts';
 import { colorHex, durationShort, durationWords, QUICK_PICKS, quickPickFor, sceneInfo } from '../model';
 import Scene from '../scenes/Scene';
 import Dial from '../ui/Dial';
-import { Chip, HoldGear, Label, MainButton, Tap } from '../ui/Kit';
+import { Chip, HoldGear, IS_PAD, Label, MainButton, Tap } from '../ui/Kit';
+import { dialSize } from '../layout';
 import { Glyph } from '../ui/Glyph';
 import { ColorPicker, ScenePicker } from '../ui/Pickers';
 import TimeSheet from '../ui/TimeSheet';
@@ -25,7 +26,7 @@ export default function TimerHome({ onSettings }: { onSettings: () => void }) {
   const runner = useRunner();
   const [custom, setCustom] = useState(false);
   const match = quickPickFor(settings.seconds);
-  const dial = Math.min(width - 56, 320, Math.max(220, height - 470));
+  const dial = dialSize(width, height, IS_PAD);
 
   const startNow = async () => {
     // The first Start asks to allow alerts, so the end is heard with the phone locked.

@@ -1,0 +1,74 @@
+// Renders the real Visual Timer screens (web export, native modules stood in) at phone and iPad sizes.
+const { chromium } = require(process.env.NPMG + '/playwright');
+const OUT = __dirname + '/out';
+const TAG = process.argv[2] || 'new';
+const PORT = process.env.PORT || 8130;
+// name: [width, height, isPad]
+const SIZES = {
+  phone: [440, 956, false], phoneL: [956, 440, false], se: [375, 667, false],
+  ipadP: [834, 1210, true], ipadL: [1210, 834, true], ipad13L: [1376, 1032, true], split: [507, 1210, true],
+};
+async function open(browser, size, { pro = true, onboarded = true, scheme = 'light', frozen = true } = {}) {
+  const [width, height, pad] = SIZES[size];
+  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, colorScheme: scheme, hasTouch: false, reducedMotion: 'reduce' });
+  // A fixed clock, so a running timer and the first-launch scene look the same on every run.
+  if (frozen) await ctx.clock.setFixedTime(new Date('2026-12-23T09:41:00'));
+  await ctx.addInitScript(({ pro, onboarded, pad }) => {
+    if (onboarded) localStorage.setItem('vt.flag.onboarded', '1');
+    window.__PRO = pro; window.__PAD = pad;
+  }, { pro, onboarded, pad });
+  const p = await ctx.newPage();
+  p.on('pageerror', (e) => console.log('pageerror', size, e.message.slice(0, 200)));
+  await p.goto(`http://localhost:${PORT}/`);
+  await p.waitForTimeout(1800);
+  return p;
+}
+const shot = (p, size, name) => p.screenshot({ path: `${OUT}/${TAG}-${size}-${name}.png` });
+const tap = async (p, text, opt = {}) => { await p.getByText(text, { exact: true, ...opt }).last().click(); await p.waitForTimeout(700); };
+(async () => {
+  const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+  const sizes = (process.argv[3] || Object.keys(SIZES).join(',')).split(',');
+  for (const size of sizes) {
+    let p = await open(browser, size);
+    await shot(p, size, '01-timer');
+    await tap(p, 'Saved'); await shot(p, size, '02-saved');
+    await tap(p, 'Routines'); await shot(p, size, '03-routines');
+    await tap(p, 'History'); await shot(p, size, '04-history');
+    await p.context().close();
+    // Settings: the grown-up hold on the gear (2 seconds), on a real clock so the hold can finish.
+    p = await open(browser, size, { frozen: false });
+    const gear = p.getByLabel(/settings/i).first();
+    const box = await gear.boundingBox().catch(() => null);
+    if (box) {
+      await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await p.mouse.down(); await p.waitForTimeout(2400); await p.mouse.up(); await p.waitForTimeout(900);
+      await shot(p, size, '05-settings');
+    }
+    await p.context().close();
+    // A running timer, then classroom mode.
+    p = await open(browser, size);
+    await tap(p, 'Start'); await p.waitForTimeout(600);
+    await p.getByLabel('Pause').first().click().catch(() => {}); await p.waitForTimeout(500);
+    await shot(p, size, '06-run');
+    await p.getByLabel(/^Classroom mode/).first().click().catch(() => {}); await p.waitForTimeout(900);
+    await shot(p, size, '07-classroom');
+    await p.context().close();
+    // A routine running (step trail).
+    p = await open(browser, size);
+    await tap(p, 'Routines');
+    await p.getByLabel(/^Start /).first().click().catch(() => {}); await p.waitForTimeout(900);
+    await p.getByLabel('Pause').first().click().catch(() => {}); await p.waitForTimeout(400);
+    await shot(p, size, '08-routine');
+    await p.context().close();
+    // Free: the upgrade screen from a locked scene.
+    p = await open(browser, size, { pro: false });
+    await p.getByLabel(/, Pro/).first().click().catch(() => {}); await p.waitForTimeout(1600);
+    await shot(p, size, '09-paywall');
+    await p.context().close();
+    // First launch, dark.
+    p = await open(browser, size, { pro: false, onboarded: false, scheme: 'dark' });
+    await shot(p, size, '10-welcome');
+    await p.context().close();
+    console.log('done', size);
+  }
+  await browser.close();
+})().catch((e) => { console.error(e); process.exit(1); });
