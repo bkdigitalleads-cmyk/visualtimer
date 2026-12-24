@@ -48,7 +48,7 @@ MADE FOR REAL DAYS
 - A soft heads-up at one minute left
 - A choice of gentle end sounds, an optional quiet tick, and haptics
 - The screen stays awake while a timer runs
-- The time stays right with the phone locked or another app open, and the end sound still plays
+- The time stays right with the device locked or another app open, and the end sound still plays
 
 ROUTINES
 Morning, bedtime, leaving the house. Each step has a picture, a name and a time, and the steps run one after another with a short cheer in between, so the next thing never comes as a surprise. Change them to fit your family or your class.
@@ -57,13 +57,13 @@ SAVED TIMERS
 Brush teeth, screen time, clean up, homework, quiet time, or your own, each with a picture a child knows. One tap to start.
 
 CHILD LOCK AND CLASSROOM MODE
-With child lock on, little fingers cannot stop or change a running timer; a grown-up holds a corner for two seconds to undo it. Classroom mode turns the phone on its side and fills the screen with the scene and the time.
+With child lock on, little fingers cannot stop or change a running timer; a grown-up holds a corner for two seconds to undo it. Classroom mode fills the screen with the scene and the time, and on an iPhone it turns the screen on its side.
 
 FOR PARENTS, TEACHERS AND THERAPISTS
 Used at home, in classrooms and in therapy rooms, including by families living with ADHD and autism, where seeing time pass can make a transition easier.
 
 MADE FOR CHILDREN
-No ads, no analytics, no tracking, no account. It works offline and everything stays on your phone. Settings sit behind a two second grown-up hold, and nothing on the timer screen leads out of the app.
+No ads, no analytics, no tracking, no account. It works offline and everything stays on your device. Settings sit behind a two second grown-up hold, and nothing on the timer screen leads out of the app.
 
 FREE AND PRO
 Free: the color disc, the sand jar and the caterpillar, every preset and the dial, one saved timer, every sound and history. Visual Timer Pro adds all nine scenes and every color, unlimited saved timers, routines, child lock and classroom mode. Pro is a yearly subscription with a free trial for new subscribers, a one-time lifetime purchase, or a weekly subscription. Subscriptions renew until cancelled in your Apple ID settings.
