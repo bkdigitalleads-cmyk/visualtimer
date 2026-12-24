@@ -10,7 +10,8 @@ import { playEnd } from '../sound';
 import { colorHex, IconId, SceneId } from '../model';
 import Scene from '../scenes/Scene';
 import { TimerIcon } from '../ui/Glyph';
-import { MainButton, Tap, useReduceMotion } from '../ui/Kit';
+import { Column, DEVICE, IS_PAD, MainButton, Tap, useReduceMotion } from '../ui/Kit';
+import { columnWidth } from '../layout';
 import { useFrame } from '../ui/useFrame';
 
 /**
@@ -53,7 +54,9 @@ export default function Welcome({ onDone }: { onDone: () => void }) {
   const [page, setPage] = useState(0);
   return (
     <View style={{ flex: 1, backgroundColor: theme.bg, paddingTop: insets.top, paddingBottom: Math.max(insets.bottom, space.l) }}>
-      {page < PAGES.length ? <ValuePage theme={theme} index={page} onNext={() => setPage(page + 1)} /> : <TryIt theme={theme} onDone={onDone} />}
+      <Column fill>
+        {page < PAGES.length ? <ValuePage theme={theme} index={page} onNext={() => setPage(page + 1)} /> : <TryIt theme={theme} onDone={onDone} />}
+      </Column>
     </View>
   );
 }
@@ -70,7 +73,7 @@ function ValuePage({ theme, index, onNext }: { theme: Theme; index: number; onNe
   // Plays down once over `loop` seconds, rests on the ending, and plays again.
   const el = ((now - born.current) / 1000) % (p.loop + 2);
   const f = Math.max(0, 1 - el / p.loop);
-  const size = Math.min(width - 64, height * 0.42, 340);
+  const size = Math.min(columnWidth(width, IS_PAD) - 64, height * 0.42, 340);
   return (
     <View style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', paddingHorizontal: space.xl }}>
@@ -118,7 +121,7 @@ function TryIt({ theme, onDone }: { theme: Theme; onDone: () => void }) {
     }
   }, [running, done]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const size = Math.min(width - 64, height * 0.42, 340);
+  const size = Math.min(columnWidth(width, IS_PAD) - 64, height * 0.42, 340);
   const secs = Math.ceil(remainingMs(t, now) / 1000);
   const next = async () => {
     setAsking(true);
@@ -141,9 +144,9 @@ function TryIt({ theme, onDone }: { theme: Theme; onDone: () => void }) {
         </Text>
         <Text style={[type.body, { color: theme.inkSoft, marginTop: space.s }]}>
           {done
-            ? 'Next, allow notifications so you hear the end even with the phone locked or another app open.'
+            ? `Next, allow notifications so you hear the end even with the ${DEVICE} locked or another app open.`
             : running
-              ? 'Watch the color go. You can put the phone down.'
+              ? `Watch the color go. You can put the ${DEVICE} down.`
               : 'Press Start and watch ten seconds go by.'}
         </Text>
       </ScrollView>

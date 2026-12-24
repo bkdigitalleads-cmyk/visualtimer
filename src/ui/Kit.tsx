@@ -3,6 +3,7 @@ import {
   AccessibilityInfo,
   Animated,
   Modal,
+  Platform,
   Pressable,
   PressableProps,
   ScrollView,
@@ -20,6 +21,21 @@ import * as Haptics from 'expo-haptics';
 import { radius, space, Theme, type } from '../theme';
 import { Glyph, UiGlyph } from './Glyph';
 import { ModalLayer } from './Layer';
+import { CONTENT_MAX_WIDTH } from '../layout';
+
+/** True on an iPad. The iPad rules (src/layout.ts) go by the device, since an iPhone on its side is wide too. */
+export const IS_PAD = Platform.OS === 'ios' && Platform.isPad;
+/** What the app calls the thing it runs on, for lines such as "with the phone locked". */
+export const DEVICE = IS_PAD ? 'iPad' : 'phone';
+
+/**
+ * Holds its children to the app's column on an iPad (src/layout.ts) and is a
+ * plain View on an iPhone. `fill` is for the part of a screen that takes the
+ * space left over.
+ */
+export function Column({ children, fill = false, style }: { children: React.ReactNode; fill?: boolean; style?: StyleProp<ViewStyle> }) {
+  return <View style={[IS_PAD && styles.column, fill && styles.fill, style]}>{children}</View>;
+}
 
 /**
  * The app's own small kit. Tap is the only way something becomes tappable,
@@ -272,7 +288,7 @@ export function Sheet({
             ) : null}
           </View>
         </View>
-        <ScrollView contentContainerStyle={{ padding: space.l, paddingBottom: 48 }} keyboardShouldPersistTaps="handled">
+        <ScrollView contentContainerStyle={[{ padding: space.l, paddingBottom: 48 }, IS_PAD && styles.column]} keyboardShouldPersistTaps="handled">
           {children}
         </ScrollView>
         {footer}
@@ -428,6 +444,9 @@ export function useReduceMotion(): boolean {
 }
 
 const styles = StyleSheet.create({
+  // The iPad column. Only for views with padding; a view with a side margin goes inside a Column.
+  column: { width: '100%', maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center' },
+  fill: { flex: 1 },
   main: { height: 60, borderRadius: radius.large, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: space.s },
   quiet: { minHeight: 48, borderRadius: radius.small, paddingHorizontal: space.l, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: space.s },
   chip: { minWidth: 64, height: 64, borderRadius: radius.medium, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.m },

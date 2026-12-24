@@ -141,7 +141,9 @@ test('sound: Play sound when the phone is on silent, on by default, sets playsIn
   assert.match(src('src/sound.ts'), /playsInSilentMode: playOnSilent,/);
   assert.match(src('src/runner.tsx'), /setPlayOnSilent\(settings\.playOnSilent\)/);
   const set = src('src/screens/Settings.tsx');
-  assert.match(set, /title="Play sound when the phone is on silent"/);
+  // "phone" on an iPhone and "iPad" on an iPad (DEVICE in src/ui/Kit.tsx), since 1.0.2.
+  assert.match(set, /title=\{`Play sound when the \$\{DEVICE\} is on silent`\}/);
+  assert.match(src('src/ui/Kit.tsx'), /export const DEVICE = IS_PAD \? 'iPad' : 'phone';/);
   assert.match(set, /plays even with the ring switch on silent, unless you turn this off/);
   assert.match(set, /comes as a notification instead, which needs notifications allowed for Visual Timer and follows the ring switch/);
 });

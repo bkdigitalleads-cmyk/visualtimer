@@ -12,7 +12,8 @@ import { canUseChildLock, canUseClassroom } from '../gates';
 import { clockText, colorHex, durationWords, IconId, sceneInfo } from '../model';
 import Scene from '../scenes/Scene';
 import { Glyph, TimerIcon } from '../ui/Glyph';
-import { HoldRing, MainButton, RoundButton, Tap, useHold, useReduceMotion } from '../ui/Kit';
+import { HoldRing, IS_PAD, MainButton, RoundButton, Tap, useHold, useReduceMotion } from '../ui/Kit';
+import { runSideBySide } from '../layout';
 import { useFrame } from '../ui/useFrame';
 import LockSheet from '../ui/LockSheet';
 import Svg, { Path } from 'react-native-svg';
@@ -45,6 +46,7 @@ function Run() {
   const t = reduce ? 0 : now / 1000;
 
   // Classroom mode turns the phone on its side; leaving it (or the run) frees the rotation again.
+  // An iPad that shares the screen with other apps ignores the request, so there the layout follows the way it is held (src/layout.ts).
   useEffect(() => {
     if (classroom) ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.LANDSCAPE).catch(() => {});
     else ScreenOrientation.unlockAsync().catch(() => {});
@@ -66,7 +68,7 @@ function Run() {
   const title = step ? step.name : look.name;
   const icon = (step?.icon ?? look.icon) as IconId | null;
 
-  const landscape = width > height || classroom;
+  const landscape = runSideBySide(width, height, classroom, IS_PAD);
   // Landscape keeps 56 points at the top for the close, lock and classroom buttons.
   const sceneSize = landscape
     ? Math.min(height - insets.top - insets.bottom - (classroom ? 72 : 88), width * 0.5)

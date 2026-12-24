@@ -13,7 +13,8 @@ import { PRIVACY_URL, TERMS_URL } from '../links';
 import { colorHex } from '../model';
 import Scene from '../scenes/Scene';
 import { Glyph } from '../ui/Glyph';
-import { MainButton, Tap } from '../ui/Kit';
+import { Column, IS_PAD, MainButton, Tap } from '../ui/Kit';
+import { CONTENT_MAX_WIDTH } from '../layout';
 
 /** On the first-launch paywall the close button appears after this delay. */
 const ONBOARDING_CLOSE_DELAY_MS = 3000;
@@ -125,7 +126,7 @@ export default function PaywallModal({ onboarding = false, layer = ROOT_LAYER }:
       supportedOrientations={['portrait', 'landscape']}
     >
       <View style={{ flex: 1, backgroundColor: theme.bg }} testID={`paywall-${layer}`}>
-        <ScrollView contentContainerStyle={styles.scroll}>
+        <ScrollView contentContainerStyle={[styles.scroll, IS_PAD && styles.column]}>
 
           <View style={styles.scenes} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
             <Scene id="rocket" f={0.55} t={1.3} color={colorHex('teal')} dark={theme.isDark} size={62} />
@@ -215,30 +216,32 @@ export default function PaywallModal({ onboarding = false, layer = ROOT_LAYER }:
           purpose: visible without scrolling, shown even with no products.
         */}
         <View style={[styles.legal, { borderTopColor: theme.rule, backgroundColor: theme.bg }]}>
-          {!loading && packages.length > 0 && isBillingAvailable() ? (
-            <View style={{ gap: space.xs, marginBottom: space.xs }}>
-              {/* Copy lever 2: the button says Continue, never Subscribe. */}
-              <MainButton theme={theme} label={purchasing ? 'One moment' : buttonLabel(selectedTrial)} onPress={buy} disabled={purchasing || !selected} />
-              {/* Copy lever 3: "No payment now" on a trial. */}
-              {selectedType === 'LIFETIME' ? (
-                <Text style={[type.small, styles.center, { color: theme.success, fontFamily: 'Nunito-Bold' }]}>One payment, no subscription</Text>
-              ) : selectedTrial ? (
-                <Text style={[type.small, styles.center, { color: theme.success, fontFamily: 'Nunito-Bold' }]}>No payment now</Text>
-              ) : null}
+          <Column style={styles.legalColumn}>
+            {!loading && packages.length > 0 && isBillingAvailable() ? (
+              <View style={{ gap: space.xs, marginBottom: space.xs }}>
+                {/* Copy lever 2: the button says Continue, never Subscribe. */}
+                <MainButton theme={theme} label={purchasing ? 'One moment' : buttonLabel(selectedTrial)} onPress={buy} disabled={purchasing || !selected} />
+                {/* Copy lever 3: "No payment now" on a trial. */}
+                {selectedType === 'LIFETIME' ? (
+                  <Text style={[type.small, styles.center, { color: theme.success, fontFamily: 'Nunito-Bold' }]}>One payment, no subscription</Text>
+                ) : selectedTrial ? (
+                  <Text style={[type.small, styles.center, { color: theme.success, fontFamily: 'Nunito-Bold' }]}>No payment now</Text>
+                ) : null}
+              </View>
+            ) : null}
+            <Text style={[styles.legalText, { color: theme.inkSoft }]}>Visual Timer Pro. {disclosure}</Text>
+            <View style={styles.legalLinks}>
+              <Text style={[styles.legalLink, { color: theme.accent }]} onPress={onRestore} accessibilityRole="button">
+                {restoring ? 'Restoring' : 'Restore purchases'}
+              </Text>
+              <Text style={[styles.legalLink, { color: theme.accent }]} onPress={() => Linking.openURL(TERMS_URL)} accessibilityRole="link">
+                Terms of Use (EULA)
+              </Text>
+              <Text style={[styles.legalLink, { color: theme.accent }]} onPress={() => Linking.openURL(PRIVACY_URL)} accessibilityRole="link">
+                Privacy Policy
+              </Text>
             </View>
-          ) : null}
-          <Text style={[styles.legalText, { color: theme.inkSoft }]}>Visual Timer Pro. {disclosure}</Text>
-          <View style={styles.legalLinks}>
-            <Text style={[styles.legalLink, { color: theme.accent }]} onPress={onRestore} accessibilityRole="button">
-              {restoring ? 'Restoring' : 'Restore purchases'}
-            </Text>
-            <Text style={[styles.legalLink, { color: theme.accent }]} onPress={() => Linking.openURL(TERMS_URL)} accessibilityRole="link">
-              Terms of Use (EULA)
-            </Text>
-            <Text style={[styles.legalLink, { color: theme.accent }]} onPress={() => Linking.openURL(PRIVACY_URL)} accessibilityRole="link">
-              Privacy Policy
-            </Text>
-          </View>
+          </Column>
         </View>
         {/* Pinned in the top right corner, above the content, so it never scrolls away. Hidden for 3 seconds on first launch only. */}
         <Tap
@@ -267,7 +270,10 @@ const styles = StyleSheet.create({
   radio: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   radioDot: { width: 11, height: 11, borderRadius: 6 },
   center: { textAlign: 'center' },
-  legal: { borderTopWidth: StyleSheet.hairlineWidth, paddingHorizontal: space.xl, paddingTop: space.m, paddingBottom: space.xl, gap: 6 },
+  // The bar runs edge to edge; on an iPad what is in it, side padding included, is held to the column (src/layout.ts).
+  legal: { borderTopWidth: StyleSheet.hairlineWidth, paddingTop: space.m, paddingBottom: space.xl },
+  legalColumn: { paddingHorizontal: space.xl, gap: 6 },
+  column: { width: '100%', maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center' },
   legalText: { fontFamily: 'Nunito-Regular', fontSize: 11, lineHeight: 15, textAlign: 'center' },
   legalLinks: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space.m },
   legalLink: { fontFamily: 'Nunito-Bold', fontSize: 12, textDecorationLine: 'underline' },
