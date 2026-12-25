@@ -139,7 +139,7 @@ test('store text: name and subtitle fit, keywords fit and repeat no word from th
   } catch {
     sharp = null; // store tools not installed: check the PNG headers instead
   }
-  for (const [dir, w, h] of [['6.9', 1320, 2868], ['6.3', 1206, 2622]]) {
+  for (const [dir, w, h] of [['6.9', 1320, 2868], ['6.3', 1206, 2622], ['ipad-13', 2064, 2752]]) {
     const files = readdirSync(`${ROOT}store/screenshots/${dir}`).filter((f) => f.endsWith('.png'));
     assert.equal(files.length, 6, `${dir} has six`);
     for (const f of files) {
