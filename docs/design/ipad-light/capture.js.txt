@@ -1,0 +1,51 @@
+// Raw iPad screens for Visual Timer's store set: the real 1.0.2 screens (web export), light, Pro,
+// 834 x 1194 pt (an 11 inch iPad upright) at 2x, with the iPad's safe areas. Time is moved forward
+// by hand so the scenes are part way through.
+const { chromium } = require(process.env.NPMG + '/playwright');
+const OUT = __dirname + '/raw';
+const W = 834, H = 1194, T0 = new Date('2026-12-23T09:41:00').getTime();
+async function open(browser) {
+  const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2, colorScheme: 'light', hasTouch: false, reducedMotion: 'reduce' });
+  await ctx.clock.setFixedTime(new Date(T0));
+  await ctx.addInitScript(() => { localStorage.setItem('vt.flag.onboarded', '1'); window.__PRO = true; window.__PAD = true; });
+  const p = await ctx.newPage();
+  const cdp = await ctx.newCDPSession(p);
+  await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 24, bottom: 20, left: 0, right: 0 } }).catch((e) => console.log('no safe area override', e.message.slice(0, 60)));
+  p.on('pageerror', (e) => console.log('pageerror', e.message.slice(0, 160)));
+  await p.goto('http://localhost:8130/');
+  await p.waitForTimeout(1800);
+  return p;
+}
+const at = async (p, seconds) => { await p.context().clock.setFixedTime(new Date(T0 + seconds * 1000)); await p.waitForTimeout(1300); };
+const shot = (p, name) => p.screenshot({ path: `${OUT}/${name}.png` });
+const tap = async (p, text) => { await p.getByText(text, { exact: true }).last().click(); await p.waitForTimeout(700); };
+(async () => {
+  const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+  // 4: the timer screen, and 5: saved timers
+  let p = await open(browser);
+  await shot(p, '10-home');
+  await tap(p, 'Saved'); await shot(p, '40-saved-pro');
+  await p.context().close();
+  // 1: a 15 minute color disc timer with 9:58 left
+  p = await open(browser);
+  await p.getByLabel('15 minutes', { exact: true }).first().click().catch(async () => { await p.getByText('15', { exact: true }).first().click(); });
+  await p.waitForTimeout(500);
+  await tap(p, 'Start');
+  await at(p, 5 * 60 + 2);
+  await shot(p, '22-run-disc');
+  await p.context().close();
+  // 3: the bedtime routine on its bath step, then 6: its second step with child lock on
+  p = await open(browser);
+  await tap(p, 'Routines');
+  await p.getByLabel(/^Start Bedtime/).first().click(); await p.waitForTimeout(900);
+  await at(p, 61);
+  await shot(p, '44-routine-step');
+  await p.getByLabel('Next step').first().click(); await p.waitForTimeout(900);
+  await p.getByLabel(/^Child lock/).first().click(); await p.waitForTimeout(900);
+  await shot(p, '46-lock-sheet');
+  await p.getByText('Lock now', { exact: true }).last().click().catch(() => console.log('no Lock now')); await p.waitForTimeout(900);
+  await at(p, 61 + 127);
+  await shot(p, '46-child-lock');
+  await p.context().close();
+  await browser.close();
+})().catch((e) => { console.error(e); process.exit(1); });

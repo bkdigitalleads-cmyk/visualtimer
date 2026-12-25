@@ -133,6 +133,7 @@ Six captioned screenshots made by `store/screenshots.js` from the renders in doc
 
 - 6.9 inch, 1320x2868: store/screenshots/6.9/
 - 6.3 inch, 1206x2622: store/screenshots/6.3/
+- iPad 13 inch, 2064x2752: store/screenshots/ipad-13/, made by `store/screenshots-ipad.js` from the iPad renders in docs/design/ipad-light (for 1.0.2, the first iPad version). Same six captions, in the same order. Screenshot 2 shows all nine scenes on the iPad set, six on the iPhone sets.
 
 1. A Timer Kids Can See (the color disc running)
 2. Nine Scenes to Choose From (rocket, caterpillar, ice pop, sunset, train, candle)
