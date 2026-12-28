@@ -2,6 +2,15 @@
 
 Newest first. One entry per commit: date, version/build, what changed and why, and how it was checked.
 
+- 2026-12-27: website only, no build (branch claude/site-ipad-wording; docs/*.html, CLAUDE.md and NOTES.md, none on a path in .eas/workflows/deploy.yml). 1.0.2 (6) is live on iPhone and iPad since Dec 27, so the pages no longer say the app is for iPhone only.
+  - docs/index.html: "Which devices does it run on?" now answers iPhone and iPad, upright or on its side, no Android (it said iPhone only and no iPad layout). "Where is my data kept?" says iPhone or iPad.
+  - The line under the App Store button on the home page and the three use pages: "For iPhone and iPad."
+  - docs/classroom.html: classroom mode fills the iPhone or iPad screen (description and Open Graph description), and the time is set on your iPhone or iPad.
+  - docs/privacy.html and docs/support.html: "on your iPhone" is "on your iPhone or iPad" where it is about where data stays; alerts are scheduled "on the device itself"; Restore purchases "on a new iPhone or iPad"; the support line asks which iPhone or iPad.
+  - CLAUDE.md: the "Live on the App Store" line said 1.0.0 (4); it now says 1.0.2 (6) on iPhone and iPad.
+  - Noticed, not changed: the home page title and the classroom page title still end "for iPhone". They are not wrong, and they were written for search, so changing them is Brian's call. The rest of that CLAUDE.md line (1.0.1 on a branch) is older than this entry and was left.
+  - Checked: npx tsc --noEmit clean; npm test passes.
+
 - 2026-12-25: iPad store screenshots, no build (branch claude/ipad-screenshots; only store/, docs/design/ipad-light, tests/rules.test.mjs and NOTES.md, none on a path in .eas/workflows/deploy.yml). Version 1.0.2 adds iPad, and App Store Connect needs a 13 inch iPad set before it can be submitted.
   - store/screenshots/ipad-13/: six images at 2064 x 2752, no transparency. The same six captions as the iPhone sets, in the same order, in the same style (oat ground, Fredoka caption, the whole screen with its own rounded corners, no device frame). Screenshot 2 shows all nine scenes three by three; the iPhone sets show six.
   - store/screenshots-ipad.js builds them. The iPhone script and its output are untouched.
