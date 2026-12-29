@@ -2,6 +2,10 @@
 
 Newest first. One entry per commit: date, version/build, what changed and why, and how it was checked.
 
+- 2026-12-29: version 1.0.3 build 7 (from 1.0.2 build 6; branch claude/1.0.3-keyword-release, pull request, NOT merged). Keyword release, no feature or design changes: app.json (version 1.0.3, ios.buildNumber 7), package.json and package-lock.json (version), tests/engine.test.mjs (the two numbers it checks) and this file.
+  - Why: the keyword check of Dec 28 showed the word "app" is in no listing, so "timer app" and "countdown app" cannot form. The new keyword field is entered in App Store Connect, not here. The name and subtitle are unchanged. The older branch claude/timer-1.0.1-keywords is out of date (the store is on 1.0.2) and is not used.
+  - This build is to be made on Brian's Mac, not in Expo's cloud. When the pull request is merged after that, the merge commit message must carry `[eas skip]`, or the EAS workflow builds number 7 a second time and the upload fails.
+  - Checked: npx tsc --noEmit and npm test pass.
 - 2026-12-27: website only, no build (branch claude/site-ipad-wording; docs/*.html, CLAUDE.md and NOTES.md, none on a path in .eas/workflows/deploy.yml). 1.0.2 (6) is live on iPhone and iPad since Dec 27, so the pages no longer say the app is for iPhone only.
   - docs/index.html: "Which devices does it run on?" now answers iPhone and iPad, upright or on its side, no Android (it said iPhone only and no iPad layout). "Where is my data kept?" says iPhone or iPad.
   - The line under the App Store button on the home page and the three use pages: "For iPhone and iPad."
