@@ -167,8 +167,8 @@ test('app.json and eas.json: identity, the Expo project, RevenueCat key and ASC 
   assert.equal(app.name, 'Visual Timer');
   assert.equal(app.slug, 'visualtimer');
   assert.equal(app.ios.bundleIdentifier, 'com.bwk.visualtimer');
-  assert.equal(app.version, '1.0.2', '1.0.2: iPad');
-  assert.equal(app.ios.buildNumber, '6', 'build 6');
+  assert.equal(app.version, '1.0.3', '1.0.3: keyword release');
+  assert.equal(app.ios.buildNumber, '7', 'build 7');
   assert.equal(app.ios.supportsTablet, true, 'iPad since 1.0.2; tests/layout.test.mjs has the rest');
   assert.equal(app.orientation, 'default', 'portrait and landscape');
   assert.equal(JSON.parse(readFileSync(`${ROOT}package.json`, 'utf8')).version, app.version);
